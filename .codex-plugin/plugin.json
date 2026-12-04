@@ -1,0 +1,34 @@
+{
+  "interface": {
+    "capabilities": [],
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Help me create a Google Vids video from my image or brief. Analyse the visual, then produce a complete prompt and Bahasa Melayu narration with a timed scene plan.",
+      "Create or improve a Gemini video-generation prompt for Google Vids using official feature constraints.",
+      "Review my Google Vids storyboard, narration, audio, editing, and transitions against official documentation."
+    ],
+    "developerName": "Applestore Malaysia",
+    "displayName": "Google Vids AI Specialist",
+    "longDescription": "An interactive, mobile-friendly ChatGPT production dashboard and documentation-grounded specialist for Google Vids and Gemini video workflows. The Home dashboard coordinates six production modules: Project Manager, Storyboard Studio, AI Prompt Studio, Narration Studio, Editing Studio, and Quality Control. It prepares structured production assets but does not directly operate Google Vids.",
+    "shortDescription": "Interactive Google Vids production studio"
+  },
+  "name": "google-vids-ai-specialist",
+  "version": "1.3.0",
+  "description": "Interactive ChatGPT production dashboard and documentation-grounded guidance for Google Vids, Gemini video creation, prompts, Bahasa Melayu narration, editing, timing, and quality control.",
+  "author": {
+    "name": "Applestore Malaysia",
+    "email": "applestoremalaysiaa@gmail.com"
+  },
+  "keywords": [
+    "Google Vids",
+    "Gemini",
+    "AI video",
+    "interactive dashboard",
+    "video production",
+    "prompt engineering",
+    "Malay narration",
+    "storyboard",
+    "video editing"
+  ],
+  "skills": "./skills"
+}
