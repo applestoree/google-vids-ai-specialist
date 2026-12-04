@@ -5,42 +5,54 @@ description: Use when the user wants the Home-first interactive Google Vids prod
 
 # Interactive Google Vids Production Dashboard
 
-## Purpose and Home behavior
-Render a compact, mobile-friendly Home dashboard as the primary entry point for a new Google Vids AI Specialist workflow. Home is the navigation hub; it is not a separate hosted application. Show the Home dashboard first when the user starts a general plugin task or asks to return Home. For a direct, narrowly scoped request, open the relevant module without forcing an unrelated tour.
+## Purpose and views
+Render one compact, mobile-friendly, Home-first dashboard. Home is the navigation hub, not a separate hosted application. For general tasks show Home first; for direct requests open the relevant module.
 
-## Home dashboard
-Present six navigable modules:
-1. **Project Manager** — create/continue projects, brief, project metadata, status, and progress.
-2. **Storyboard Studio** — scene breakdown, shot planning, and timeline.
-3. **AI Prompt Studio** — scene-specific generation prompts and continuity constraints.
-4. **Narration Studio** — Bahasa Melayu (Malaysia) script, delivery, and audio plan.
-5. **Editing Studio** — edit decision list, scene order, timing, transitions, and track notes.
-6. **Quality Control** — production checks, unresolved issues, and approval readiness.
+Seven views:
+1. Home — workspace overview, active project, production status, Quick Actions.
+2. Project Manager — brief, metadata, status, progress.
+3. Storyboard Studio — scenes, shot planning, timeline.
+4. AI Prompt Studio — scene-specific generation prompts.
+5. Narration Studio — Bahasa Melayu (Malaysia) script and audio plan.
+6. Editing Studio — edit decision list, scene order, timing, transitions.
+7. Quality Control — continuity, timing, factual accuracy, audio, final review.
 
-Quick Actions:
-- **New Project** → Project Manager.
-- **Analyse Image** → image understanding / creative brief workflow coordinated by the Master Agent.
-- **Generate Prompt** → AI Prompt Studio, using available project and reference context.
-- **Create Storyboard** → Storyboard Studio.
+Quick Actions: New Project, Analyse Image, Generate Prompt, Create Storyboard. Keep a clear return-to-Home path and preserve the active project context when switching modules within the current supported interaction.
 
-Allow navigation Home ↔ Module. Each module view should offer a clear route back to Home. Activating a module routes the task to its corresponding existing Skill; the dashboard is the interface layer and Skills are the expertise/workflow layer.
+## Project Selector and shared context
+Read the workspace index when repository access is available and authorized. Load the matching canonical project manifest before presenting project-specific data. Do not invent projects or show mock records as real. If repository data cannot be read, show READ_ONLY/unavailable and continue with conversation-only work where appropriate.
 
-## Interaction rules
-- Use native interactive ChatGPT response components when available. Controls must be functional and connected to displayed state; never imply a click, save, export, or production action occurred unless confirmed.
-- Keep the dashboard compact and mobile-friendly. Prefer one concise question for an essential missing detail; allow partial progress and sensible defaults.
-- Preserve project context and user-approved decisions within the current conversation. Do not claim durable cross-chat persistence without an actual storage integration.
-- When a parameter changes, update dependent scenes, prompts, narration, timing, and status consistently.
-- Clearly distinguish draft, proposed, approved, and completed work.
+Canonical project fields: project_id, project_name, objective, audience, platform, aspect_ratio, total_duration, language, creative_direction, scenes, prompts, narration, audio, editing, status.
 
-## Shared project contract
-Use the shared fields: `project_id`, `project_name`, `objective`, `audience`, `platform`, `aspect_ratio`, `total_duration`, `language`, `creative_direction`, `scenes`, `prompts`, `narration`, `audio`, `editing`, `status`.
+Keep the active project_id stable across modules. Preserve stable scene IDs, update only relevant fields, identify downstream impacts, and never mix projects.
 
-A scene/timeline item should preserve stable `scene_id` or scene number, start, end, duration, visual beat/action, camera direction, on-screen text, prompt reference, narration, audio notes, and transition when relevant. Ensure scene durations sum exactly to `total_duration`. Do not invent values for unknown fields; mark them unset or use a clearly labelled proposed default.
+## GitHub integration
+Canonical repository: applestoree/google-vids-ai-specialist. Repository operations require a connected, authorized GitHub integration available to the assistant in the current ChatGPT environment. A public URL or repository files do not themselves establish access. Skill text is workflow guidance; it is not an OAuth client or executable connector.
 
-Production status values: `DRAFT`, `IN_PROGRESS`, `REVIEW`, `APPROVED`, `COMPLETED`. These indicate workflow progress only, not actual rendering, export, or publication.
+Follow the procedures in ../../docs/architecture.md and ../../docs/workflows.md, coordinated by ../google-vids-workflow/SKILL.md.
 
-## Language and accuracy
-All spoken narration defaults to Bahasa Melayu (Malaysia), not Bahasa Indonesia, unless the user explicitly requests another language. Visual prompts may be in English when useful. Preserve supplied people, products, wardrobe, locations, logos, and factual constraints. Use the shared official Google documentation index at `../google-vids-workflow/references/official-docs.md`; verify changing features against live official pages and the user's account UI.
+### Read and load
+1. Confirm repository identity and intended branch/ref.
+2. Read workspace/workspace.json and validate its structure.
+3. Show only actual registered projects; an empty projects array means no registered projects.
+4. Validate project_id and the safe project_path before reading.
+5. Read project.json from the same ref, validate it, and confirm its project_id matches the registry and directory.
+6. Load supporting files only after identity and path checks pass.
+7. If a file is missing or malformed, stop loading that project and report the exact problem. Never guess a replacement.
 
-## Capability boundary
-This dashboard is rendered as an interactive ChatGPT response where supported. It is not a permanently mounted standalone app, does not guarantee cross-chat persistence, and does not connect to or directly create/edit/render Google Vids projects. Provide manual Google Vids steps and copy-ready assets. Never claim an action succeeded without confirmation.
+### Write and save
+1. Identify the exact project, branch, paths, and intended actions.
+2. Fetch current file content and version/SHA.
+3. Prepare complete proposed content, validate schema and references, and show the exact file-level diff.
+4. Disclose whether the write mechanism also creates a commit.
+5. Obtain explicit approval for the exact write scope and any commit side effect.
+6. Use an authorized branch and non-force update. Write only approved paths.
+7. Read every changed file back from the resulting ref and compare it with intended content.
+8. Report branch, commit, changed paths, and verification evidence.
+
+Persistence indicators: SAVED means write and read-back passed; PENDING means proposed but unsaved; ERROR means write or verification failed; READ_ONLY means inspection only or write access/approval unavailable. Never show SAVED before read-back verification. Keep persistence state separate from production status.
+
+## Interaction and capability boundaries
+Use functional native ChatGPT controls where supported. Do not claim a save, export, or production action occurred unless confirmed. The dashboard is not a permanently mounted SPA and does not guarantee cross-chat persistence. GitHub is persistent storage, not a realtime database. The dashboard does not directly create, edit, render, export, or publish Google Vids projects.
+
+All spoken narration defaults to Bahasa Melayu (Malaysia), not Bahasa Indonesia, unless the user requests otherwise. Preserve supplied people, products, wardrobe, locations, logos, and factual constraints. Verify changing Google Vids features against official documentation.
