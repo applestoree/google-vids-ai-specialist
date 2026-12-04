@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/applestoree/google-vids-ai-specialist/blob/main/workspace/schemas/project.schema.json",
+  "title": "Google Vids AI Specialist Project",
+  "description": "Project manifest contract preserving the canonical plugin v1.3.0 project fields.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project_id",
+    "project_name",
+    "objective",
+    "audience",
+    "platform",
+    "aspect_ratio",
+    "total_duration",
+    "language",
+    "creative_direction",
+    "scenes",
+    "prompts",
+    "narration",
+    "audio",
+    "editing",
+    "status",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "project_name": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "aspect_ratio": {
+      "type": "string"
+    },
+    "total_duration": {
+      "type": "number",
+      "minimum": 0
+    },
+    "language": {
+      "type": "string",
+      "default": "ms-MY"
+    },
+    "creative_direction": {
+      "type": "object"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    },
+    "prompts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/prompt"
+      }
+    },
+    "narration": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/narration"
+      }
+    },
+    "audio": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/audio"
+      }
+    },
+    "editing": {
+      "type": "object",
+      "properties": {
+        "scene_order": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "timeline_notes": {
+          "type": "string"
+        },
+        "transition_notes": {
+          "type": "string"
+        },
+        "continuity_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["DRAFT", "IN_PROGRESS", "REVIEW", "APPROVED", "COMPLETED"]
+    },
+    "created_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "scene": {
+      "type": "object",
+      "required": ["scene_id", "order", "start", "end", "duration"],
+      "properties": {
+        "scene_id": {"type": "string", "minLength": 1},
+        "order": {"type": "integer", "minimum": 1},
+        "start": {"type": "number", "minimum": 0},
+        "end": {"type": "number", "minimum": 0},
+        "duration": {"type": "number", "minimum": 0},
+        "visual_action": {"type": "string"},
+        "camera_direction": {"type": "string"},
+        "on_screen_text": {"type": "string"},
+        "prompt_id": {"type": ["string", "null"]},
+        "narration_id": {"type": ["string", "null"]},
+        "audio_notes": {"type": "string"},
+        "transition": {"type": "string"}
+      }
+    },
+    "prompt": {
+      "type": "object",
+      "required": ["prompt_id", "scene_id", "prompt_type", "content", "status"],
+      "properties": {
+        "prompt_id": {"type": "string", "minLength": 1},
+        "scene_id": {"type": "string", "minLength": 1},
+        "prompt_type": {"type": "string", "minLength": 1},
+        "content": {"type": "string"},
+        "status": {"type": "string", "enum": ["DRAFT", "READY", "APPROVED"]},
+        "updated_at": {"type": ["string", "null"], "format": "date-time"}
+      }
+    },
+    "narration": {
+      "type": "object",
+      "required": ["narration_id", "scene_id", "language", "text", "status"],
+      "properties": {
+        "narration_id": {"type": "string", "minLength": 1},
+        "scene_id": {"type": "string", "minLength": 1},
+        "language": {"type": "string", "default": "ms-MY"},
+        "text": {"type": "string"},
+        "delivery_direction": {"type": "string"},
+        "estimated_duration": {"type": "number", "minimum": 0},
+        "status": {"type": "string", "enum": ["DRAFT", "READY", "APPROVED"]}
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": ["audio_id", "scene_id", "track_type"],
+      "properties": {
+        "audio_id": {"type": "string", "minLength": 1},
+        "scene_id": {"type": "string", "minLength": 1},
+        "track_type": {"type": "string", "minLength": 1},
+        "description": {"type": "string"},
+        "start": {"type": "number", "minimum": 0},
+        "end": {"type": "number", "minimum": 0},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

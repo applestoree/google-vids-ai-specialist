@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "replace_with_unique_project_id",
+  "project_name": "",
+  "objective": "",
+  "audience": "",
+  "platform": "",
+  "aspect_ratio": "",
+  "total_duration": 0,
+  "language": "ms-MY",
+  "creative_direction": {},
+  "scenes": [],
+  "prompts": [],
+  "narration": [],
+  "audio": [],
+  "editing": {
+    "scene_order": [],
+    "timeline_notes": "",
+    "transition_notes": "",
+    "continuity_notes": ""
+  },
+  "status": "DRAFT",
+  "created_at": null,
+  "updated_at": null
+}

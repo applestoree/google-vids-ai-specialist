@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/applestoree/google-vids-ai-specialist/blob/main/workspace/schemas/workspace.schema.json",
+  "title": "Google Vids AI Specialist Workspace",
+  "description": "Index contract for registered video-production projects.",
+  "type": "object",
+  "required": [
+    "workspace_version",
+    "workspace_name",
+    "default_language",
+    "projects",
+    "updated_at"
+  ],
+  "properties": {
+    "workspace_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "workspace_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "default_language": {
+      "type": "string",
+      "default": "ms-MY"
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/projectIndexEntry"
+      },
+      "uniqueItems": true
+    },
+    "updated_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "projectIndexEntry": {
+      "type": "object",
+      "required": [
+        "project_id",
+        "project_name",
+        "production_status",
+        "current_stage",
+        "project_path",
+        "last_updated"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "project_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "production_status": {
+          "type": "string",
+          "enum": ["DRAFT", "IN_PROGRESS", "REVIEW", "APPROVED", "COMPLETED"]
+        },
+        "current_stage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_path": {
+          "type": "string",
+          "pattern": "^projects/[A-Za-z0-9][A-Za-z0-9_-]*/project\\.json$"
+        },
+        "last_updated": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}
